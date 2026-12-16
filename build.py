@@ -90,6 +90,9 @@ D = {
  "oz-et-kasap-izgara": dict(t=MENU, AD="Öz Et Kasap & Izgara", ALT="Balat · Kasap & ızgara", RENK="#9b2d20",
    YORUM="https://www.google.com/maps/search/%C3%96z+Et+Kasap+%26+Izgara+Faruk+Baykal+Balat", TEL="+902245023939", TELGOSTER="(0224) 502 39 39",
    ADRES="Balat, Faruk Baykal Cd. No:17 (Karya Binaları), Nilüfer/Bursa", ITEMS=PH([("Izgara",[1,2]),("Kasap ürünleri",[1,2]),("Yan ürün",[1]),("İçecek",[1])])),
+ "dobrapita-bosnak-borekcisi": dict(t=MENU, AD="Dobrapita Boşnak Börekçisi", ALT="Konak / Beşevler · Boşnak böreği", RENK="#7a5a2b",
+   YORUM="https://www.google.com/maps/search/Dobrapita+Bo%C5%9Fnak+B%C3%B6rek%C3%A7isi+Be%C5%9Fevler", TEL="+902249093656", TELGOSTER="(0224) 909 36 56",
+   ADRES="Konak, 1. Akçay Sk. 6/A, Nilüfer/Bursa", ITEMS=PH([("Börekler",[1,2,3]),("Tatlı",[1]),("İçecek",[1])])),
  "berber-salon-barkod": dict(t=VITRIN, AD="Berber Salon Barkod", ADRES="Görükle, Bahriye Üçok Cd. 23/A, Nilüfer/Bursa",
    HARITA="https://www.google.com/maps/search/Berber+Salon+Barkod+G%C3%B6r%C3%BCkle", TEL="+905387656886", TELGOSTER="0538 765 68 86", WA="905387656886"),
 }

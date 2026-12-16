@@ -1,0 +1,49 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Dobrapita Boşnak Börekçisi | QR Menü (DEMO)</title>
+<style>
+:root{--a:#7a5a2b;--bg:#faf7f2;--t:#2a2320}*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--t)}
+.demo{background:#222;color:#ffd;text-align:center;font-size:12px;padding:6px}
+header{padding:22px 16px 10px;text-align:center}h1{margin:0;font-size:26px;color:var(--a)}
+header p{margin:4px 0 0;font-size:14px;opacity:.75}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 12px;z-index:5;box-shadow:0 2px 6px #0001}
+input{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px}
+.cats button{white-space:nowrap;border:1px solid var(--a);background:#fff;color:var(--a);padding:8px 14px;border-radius:20px;font-size:14px}
+.cats button.on{background:var(--a);color:#fff}
+main{padding:12px;max-width:640px;margin:auto}
+.item{display:flex;gap:12px;background:#fff;border-radius:12px;padding:10px;margin-bottom:10px;box-shadow:0 1px 3px #0001}
+.ph{width:76px;height:76px;border-radius:10px;background:repeating-linear-gradient(45deg,#eee,#eee 8px,#f6f6f6 8px,#f6f6f6 16px);flex:none;display:grid;place-items:center;font-size:10px;color:#999;text-align:center}
+.item h3{margin:0;font-size:16px}.item p{margin:2px 0;font-size:13px;opacity:.7}.pr{font-weight:700;color:var(--a)}
+.empty{text-align:center;opacity:.6;padding:30px}
+.act{display:grid;gap:10px;padding:16px;max-width:640px;margin:auto}
+.act a,.act button{display:block;text-align:center;padding:14px;border-radius:12px;border:0;background:var(--a);color:#fff;font-size:16px;text-decoration:none}
+.act .alt{background:#fff;color:var(--a);border:1px solid var(--a)}
+footer{text-align:center;font-size:12px;opacity:.6;padding:20px 16px 40px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;display:none}
+</style></head><body>
+<div class="demo">DEMO – örnek içerik. [Köşeli parantezli] alanlar işletmeden gelecek bilgidir.</div>
+<header><h1>Dobrapita Boşnak Börekçisi</h1><p>Konak / Beşevler · Boşnak böreği</p></header>
+<div class="bar"><input id="q" placeholder="Menüde ara…" aria-label="Ara"><div class="cats" id="cats"></div></div>
+<main id="list"></main>
+<div class="act">
+<a class="alt" href="https://www.google.com/maps/search/Dobrapita+Bo%C5%9Fnak+B%C3%B6rek%C3%A7isi+Be%C5%9Fevler" target="_blank" rel="noopener">⭐ Google'da Bizi Değerlendirin</a>
+<button id="wifi">📶 Wi-Fi Şifresini Kopyala</button>
+<a class="alt" href="tel:+902249093656">📞 Ara: (0224) 909 36 56</a>
+</div>
+<footer>Konak, 1. Akçay Sk. 6/A, Nilüfer/Bursa<br>Çalışma saatleri: [işletmeden alınacak]</footer>
+<div class="toast" id="toast"></div>
+<script>
+/* YER TUTUCU VERİ: gerçek menü/fiyat işletmeden gelince bu dizi değişir */
+const ITEMS=[{"c": "Börekler", "n": "[Börekler – ürün 1]", "d": "[açıklama]", "p": "[₺ —]"}, {"c": "Börekler", "n": "[Börekler – ürün 2]", "d": "[açıklama]", "p": "[₺ —]"}, {"c": "Börekler", "n": "[Börekler – ürün 3]", "d": "[açıklama]", "p": "[₺ —]"}, {"c": "Tatlı", "n": "[Tatlı – ürün 1]", "d": "[açıklama]", "p": "[₺ —]"}, {"c": "İçecek", "n": "[İçecek – ürün 1]", "d": "[açıklama]", "p": "[₺ —]"}];
+const WIFI="[Wi-Fi şifresi işletmeden alınacak]";
+let cat="Tümü";const $=s=>document.querySelector(s);
+const cats=["Tümü",...new Set(ITEMS.map(i=>i.c))];
+function draw(){const q=$("#q").value.toLowerCase();
+$("#cats").innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join("");
+const r=ITEMS.filter(i=>(cat==="Tümü"||i.c===cat)&&(i.n+i.d).toLowerCase().includes(q));
+$("#list").innerHTML=r.length?r.map(i=>`<div class="item"><div class="ph">fotoğraf<br>eklenecek</div><div><h3>${i.n}</h3><p>${i.d}</p><span class="pr">${i.p}</span></div></div>`).join(""):'<div class="empty">Sonuç bulunamadı</div>'}
+$("#cats").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;draw()}};$("#q").oninput=draw;
+$("#wifi").onclick=async()=>{try{await navigator.clipboard.writeText(WIFI)}catch(e){}const t=$("#toast");t.textContent="Kopyalandı (demo): "+WIFI;t.style.display="block";setTimeout(()=>t.style.display="none",2500)};
+draw();
+</script></body></html>
